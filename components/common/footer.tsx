@@ -61,12 +61,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 border-t border-border/40 pt-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            {currentYear} Portfolio. All rights reserved.
-          </p>
-        </div>
+       
       </div>
     </footer>
   )

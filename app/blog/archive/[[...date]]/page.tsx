@@ -41,15 +41,12 @@ export async function generateMetadata({ params }: ArchivePageProps) {
 
 export default async function ArchivePage({ params }: ArchivePageProps) {
   const { date } = await params
-  
-  // date is optional - if not provided, show all posts
   const year = date?.[0]
   const month = date?.[1]
   const day = date?.[2]
   
   const posts = getBlogPostsByDate(year, month, day)
   
-  // Build title based on date parameters
   let pageTitle = "All Posts"
   let dateDescription = "all time"
   
@@ -73,18 +70,17 @@ export default async function ArchivePage({ params }: ArchivePageProps) {
     dateDescription = year
   }
 
-  // Get unique years for archive navigation
   const years = [...new Set(blogPosts.map((post) => new Date(post.date).getFullYear()))]
     .sort((a, b) => b - a)
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
       <Navbar />
       <main className="flex-1">
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             {/* Back Link */}
-            <Button asChild variant="ghost" className="mb-8 -ml-4">
+            <Button asChild variant="ghost" className="mb-8 -ml-4 text-purple-600 dark:text-purple-400">
               <Link href="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Blog
@@ -93,20 +89,20 @@ export default async function ArchivePage({ params }: ArchivePageProps) {
 
             {/* Header */}
             <div className="mb-12">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
+              <p className="text-sm font-medium uppercase tracking-widest text-purple-600 dark:text-purple-400">
                 Archive
               </p>
-              <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+              <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl text-gray-900 dark:text-white">
                 {pageTitle}
               </h1>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
                 {posts.length} article{posts.length !== 1 ? "s" : ""} from {dateDescription}
               </p>
             </div>
 
             {/* Year Navigation */}
             <div className="mb-8">
-              <h2 className="mb-4 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">
+              <h2 className="mb-4 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
                 <Calendar className="h-4 w-4" />
                 Browse by Year
               </h2>
@@ -115,6 +111,7 @@ export default async function ArchivePage({ params }: ArchivePageProps) {
                   <Button
                     variant={!year ? "default" : "outline"}
                     size="sm"
+                    className="text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-700"
                   >
                     All
                   </Button>
@@ -124,6 +121,7 @@ export default async function ArchivePage({ params }: ArchivePageProps) {
                     <Button
                       variant={year === String(y) && !month ? "default" : "outline"}
                       size="sm"
+                      className={`text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-700`}
                     >
                       {y}
                     </Button>

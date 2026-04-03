@@ -70,7 +70,7 @@ export function ContactForm() {
           <Input
             id="email"
             type="email"
-            placeholder="your@email.com"
+            placeholder="email.com"
             value={formData.email}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
@@ -95,7 +95,7 @@ export function ContactForm() {
         <Label htmlFor="message">Message</Label>
         <Textarea
           id="message"
-          placeholder="Tell me about your project or just say hello..."
+          placeholder="Concern"
           rows={6}
           value={formData.message}
           onChange={(e) =>
